@@ -1,0 +1,46 @@
+#
+# Package only files
+#
+
+# Compiled Bytecode, precompiled output and assembly
+*.amx
+*.lst
+*.asm
+
+# Vendor directory for dependencies
+dependencies/
+
+#
+# Server/gamemode related files
+#
+
+# compiled settings file
+# keep `samp.json` file on version control
+# but make sure the `rcon_password` field is set externally
+# you can use the environment variable `SAMP_RCON_PASSWORD` to do this.
+server.cfg
+sampctl_build_file.inc 
+pawn.lock
+
+# Plugins, Components directory
+plugins/
+components/
+
+# binaries
+*.exe
+*.dll
+*.so
+
+# logs
+logs/
+log.txt
+crashinfo.txt
+
+# Ban list
+bans.json
+
+#
+# Common files
+#
+
+*.sublime-workspace

@@ -1,5 +1,30 @@
 # Database Migration for SA-MP/open.mp
 
+[![sampctl](https://img.shields.io/badge/sampctl-samp--db--migration-2f2f2f.svg?style=for-the-badge)](https://github.com/aujiz11/samp-db-migration)
+
+<!--
+Short description of your library, why it's useful, some examples, pictures or
+videos. Link to your forum release thread too.
+
+Remember: You can use "forumfmt" to convert this readme to forum BBCode!
+
+What the sections below should be used for:
+
+`## Installation`: Leave this section un-edited unless you have some specific
+additional installation procedure.
+
+`## Testing`: Whether your library is tested with a simple `main()` and `print`,
+unit-tested, or demonstrated via prompting the player to connect, you should
+include some basic information for users to try out your code in some way.
+
+And finally, maintaining your version number`:
+
+* Follow [Semantic Versioning](https://semver.org/)
+* When you release a new version, update `VERSION` and `git tag` it
+* Versioning is important for sampctl to use the version control features
+
+Happy Pawning!
+-->
 Version-controlled SQL migrations and automated database schema management for SA-MP/open.mp using MySQL.
 
 Keep database changes in numbered SQL files alongside your Pawn code. At startup, the library applies pending migrations in order and records completed versions in `schema_migrations`. Subsequent runs skip completed versions, allowing schema changes and initial data to be deployed with your gamemode.
