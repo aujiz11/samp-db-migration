@@ -7,10 +7,6 @@
     #error You need to include a_mysql before including this library.
 #endif
 
-#if !defined DB_MIGRATION_LOCK_PREFIX
-    #define DB_MIGRATION_LOCK_PREFIX "db-migration:"
-#endif
-
 #define DB_MIGRATION_DIRECTORY      "db-migrations"
 #define DB_MIGRATION_MAX_FILES      (256)
 #define DB_MIGRATION_NAME_SIZE      (96)
@@ -28,18 +24,6 @@ enum (<<= 1)
     DB_MIGRATION_ESCAPE = 1,
     DB_MIGRATION_ANSI_QUOTES
 }
-
-enum E_DB_MIGRATION_LOCK
-{
-    DB_MIGRATION_ACQUIRE,
-    DB_MIGRATION_RELEASE
-}
-
-static const g_dbMigrationLockSql[E_DB_MIGRATION_LOCK][] =
-{
-    "SELECT GET_LOCK(CONCAT('%e', LEFT(SHA2(DATABASE(),224),48)), 0) AS lock_result",
-    "SELECT RELEASE_LOCK(CONCAT('%e', LEFT(SHA2(DATABASE(),224),48))) AS lock_result"
-};
 
 static bool:g_dbMigrationBusy;
 static g_dbMigrationNames[DB_MIGRATION_MAX_FILES][DB_MIGRATION_NAME_SIZE];
@@ -330,26 +314,6 @@ static stock bool:DbMigration_GetModes(MySQL:handle, &modes)
     return valid;
 }
 
-static stock bool:DbMigration_CheckLock(MySQL:handle, E_DB_MIGRATION_LOCK:operation)
-{
-    new query[224];
-    if (mysql_format(handle, query, sizeof query, g_dbMigrationLockSql[operation], DB_MIGRATION_LOCK_PREFIX) <= 0)
-    {
-        return false;
-    }
-
-    new Cache:cache = DbMigration_Query(handle, query);
-    if (cache == MYSQL_INVALID_CACHE)
-    {
-        return false;
-    }
-
-    new locked;
-    new bool:success = cache_get_value_name_int(0, "lock_result", locked) && locked == 1;
-    cache_delete(cache);
-    return success;
-}
-
 static stock bool:DbMigration_LedgerColumn(row, const name[], const type[], const key[])
 {
     new value[64];
@@ -524,19 +488,8 @@ static stock bool:DbMigration_Start(MySQL:handle, &version, const verifier[])
         print("[DbMigration] Initialization requires a selected schema and autocommit.");
         return false;
     }
-    if (!DbMigration_CheckLock(handle, DB_MIGRATION_ACQUIRE))
-    {
-        print("[DbMigration] Could not acquire the schema migration lock.");
-        return false;
-    }
 
-    new bool:success = DbMigration_Run(handle, count, version, modes, verifier);
-    if (!DbMigration_CheckLock(handle, DB_MIGRATION_RELEASE))
-    {
-        print("[DbMigration] Could not confirm schema migration lock release.");
-        return false;
-    }
-    return success;
+    return DbMigration_Run(handle, count, version, modes, verifier);
 }
 
 stock bool:DbMigration_Init(MySQL:handle, &version = 0, const verifier[] = "")

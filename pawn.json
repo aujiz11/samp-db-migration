@@ -1,7 +1,7 @@
 {
 	"user": "aujiz11",
 	"repo": "samp-db-migration",
-	"tag": "v1.0.0",
+	"tag": "v1.0.1",
 	"dependencies": [
 		"openmultiplayer/omp-stdlib@master",
 		"pawn-lang/samp-stdlib@open.mp",
