@@ -1,0 +1,5 @@
+examples\scriptfiles\db-migrations\0001_create_account.sql
+examples\scriptfiles\db-migrations\0002_create_inventory.sql
+examples\scriptfiles\db-migrations\0003_add_account.sql
+examples\scriptfiles\db-migrations\0004_add_inventory_items.sql
+examples\scriptfiles\db-migrations\0005_add_account_email.sql
